@@ -129,11 +129,19 @@
                             id="star2"/>
                     </a>
 
-                    <!-- ЗВЕЗДА 3 — ДЕКОРАТИВНАЯ -->
+                    <!-- ЗВЕЗДА 3 — СЕКРЕТНАЯ -->
 
-                    <use href="#star-four"
-                        x="455" y="215" width="30" height="30"
-                        class="star decorative"/>
+                    <g id="secretStar"
+                    class="secret-star"
+                    role="button"
+                    tabindex="0"
+                    aria-label="Секретная звезда">
+
+                        <use href="#star-four"
+                            x="455" y="215" width="30" height="30"
+                            class="star decorative"/>
+
+                    </g>
 
                     <!-- ЗВЕЗДА 4 — МОЯ, ОРАНЖЕВАЯ -->
 
@@ -231,8 +239,115 @@
         </section>
     </main>
 
+        <!-- СЕКРЕТНОЕ ОКНО -->
+
+    <div class="secret-modal" id="secretModal" aria-hidden="true">
+
+        <div class="secret-modal-card">
+
+            <h2>
+                Подождите<span class="loading-dots">
+                    <span>.</span><span>.</span><span>.</span>
+                </span>
+            </h2>
+
+            <p class="secret-loading-text">
+                Готовим кое-что особенное...
+            </p>
+
+            <div class="loader-stage">
+
+                <div class="loader-orbit">
+                    <span class="loader-star">★</span>
+                </div>
+
+                <div class="heart-emitter heart-one">
+                    <span class="loader-heart">♥</span>
+                </div>
+
+                <div class="heart-emitter heart-two">
+                    <span class="loader-heart">♥</span>
+                </div>
+
+                <div class="heart-emitter heart-three">
+                    <span class="loader-heart">♥</span>
+                </div>
+
+                <div class="heart-emitter heart-four">
+                    <span class="loader-heart">♥</span>
+                </div>
+
+                <div class="heart-emitter heart-five">
+                    <span class="loader-heart">♥</span>
+                </div>
+
+                <div class="heart-emitter heart-six">
+                    <span class="loader-heart">♥</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
     <script src="../progress.js"></script>
     <script src="jsconst/constfunc.js"></script>
+
+   <!-- ФИНАЛЬНАЯ ЗАСТАВКА -->
+
+    <section class="final-screen" id="finalScreen">
+
+        <h1>Давай останемся вместе навсегда?</h1>
+
+        <div class="final-thread-container">
+
+            <svg class="final-thread"
+                viewBox="0 0 1000 300"
+                preserveAspectRatio="none"
+                xmlns="http://www.w3.org/2000/svg">
+
+                <defs>
+                    <filter id="threadGlow">
+                        <feGaussianBlur stdDeviation="4" result="blur"/>
+                        <feMerge>
+                            <feMergeNode in="blur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                    </filter>
+                </defs>
+
+                <path
+                    class="final-thread-path"
+                    pathLength="1000"
+                    d="
+                        M 0 205
+                        C 75 205 135 190 190 160
+                        C 225 140 240 110 250 75
+                        C 260 40 300 35 310 55
+                        C 325 90 300 130 260 160
+                        C 220 190 220 225 260 235
+                        C 310 250 370 215 420 190
+                        C 465 165 500 145 545 145
+                        C 580 145 590 175 580 205
+                        C 565 245 520 260 490 240
+                        C 455 215 470 165 510 140
+                        C 550 115 610 110 660 125
+                        C 700 135 720 155 760 150
+                        C 800 145 820 145 835 150
+                        C 850 155 850 175 865 175
+                        C 880 175 900 155 885 145
+                        C 875 138 860 145 860 155
+                        C 860 180 900 190 930 175
+                        C 960 160 980 145 1000 145
+                    "
+                />
+
+            </svg>
+
+        </div>
+
+    </section>
 
 </body>
 </html>

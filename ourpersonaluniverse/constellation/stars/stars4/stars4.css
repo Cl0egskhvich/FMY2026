@@ -1203,3 +1203,39 @@ button {
     }
 
 }
+
+/* Кнопка повтора второй игры */
+.mobile-drawing-retry {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .mobile-drawing-retry {
+        display: inline-block;
+        margin: 0 auto 12px;
+    }
+
+    .second-game .drawing-game > .retry-button {
+        display: none;
+    }
+}
+@media (max-width: 600px) {
+    .second-game #drawingRetry {
+        margin: 8px auto 10px;
+    }
+}
+
+.second-game .game-header #drawingRetry {
+    display: block;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: fit-content;
+    min-width: 0;
+    padding: 7px 14px;
+    margin: 10px 0;
+
+    font-size: 14px;
+    line-height: 1.3;
+}

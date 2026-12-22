@@ -1,8 +1,7 @@
 
 /* ОСНОВА */
-
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Lora:wght@400;500;600;700&display=swap');
 * {
-    @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Lora:wght@400;500;600;700&display=swap');
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -532,4 +531,412 @@ h3 {
     color: #ff9bbd;
     border-color: #ff70ad;
     box-shadow: 0 0 12px #ff70ad33;
+}
+
+/* ========================================
+   СЕКРЕТНАЯ ЗОЛОТАЯ ЗВЕЗДА
+======================================== */
+
+.secret-star {
+    cursor: default;
+    pointer-events: none;
+    opacity: 0.8;
+    transition: filter 0.5s ease;
+}
+
+.secret-star.active {
+    cursor: pointer;
+    pointer-events: all;
+    animation: secretStarPulse 2s ease-in-out infinite alternate;
+}
+
+.secret-star.active use {
+    fill: #ffd76a;
+    stroke: #fff1b5;
+    filter:
+        drop-shadow(0 0 8px #ffc83d)
+        drop-shadow(0 0 18px #ffae00)
+        drop-shadow(0 0 32px #ff9900);
+}
+
+.secret-star.active:hover use {
+    filter:
+        drop-shadow(0 0 12px #ffe58a)
+        drop-shadow(0 0 25px #ffc43d)
+        drop-shadow(0 0 45px #ffae00);
+}
+
+@keyframes secretStarPulse {
+    from {
+        opacity: 0.8;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* ========================================
+   СЕКРЕТНОЕ ОКНО ЗАГРУЗКИ
+======================================== */
+
+.secret-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    background: rgba(3, 3, 15, 0.88);
+    backdrop-filter: blur(10px);
+
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s, visibility 0.4s;
+}
+
+.secret-modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.secret-modal-card {
+    width: min(440px, 92vw);
+    padding: 35px 20px;
+
+    text-align: center;
+
+    background: #111126;
+    border: 1px solid #c9a64c66;
+    border-radius: 22px;
+
+    box-shadow:
+        0 0 30px #dcae3b22,
+        inset 0 0 25px #dcae3b0d;
+
+    transform: scale(0.85);
+    transition: transform 0.4s ease;
+}
+
+.secret-modal.active .secret-modal-card {
+    transform: scale(1);
+}
+
+.secret-modal-card h2 {
+    color: #ffe4a0;
+    font-size: 30px;
+    text-shadow: 0 0 15px #ffc85a66;
+}
+
+.secret-loading-text {
+    margin-top: 12px;
+    color: #bdb4d2;
+    font-size: 14px;
+}
+
+/* ТОЧКИ */
+
+.loading-dots span {
+    display: inline-block;
+    opacity: 0;
+    animation: dotAppear 1.2s infinite;
+}
+
+.loading-dots span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.loading-dots span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes dotAppear {
+    0%, 20% {
+        opacity: 0;
+    }
+
+    40%, 100% {
+        opacity: 1;
+    }
+}
+
+
+/* ========================================
+   МАТЕМАТИЧЕСКАЯ АНИМАЦИЯ ЗВЕЗДЫ И СЕРДЕЧЕК
+======================================== */
+
+.loader-stage {
+    position: relative;
+    width: 190px;
+    height: 190px;
+    margin: 30px auto 5px;
+}
+
+/* ОСНОВНАЯ ОКРУЖНОСТЬ */
+
+.loader-orbit {
+    position: absolute;
+    width: 115px;
+    height: 115px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+
+    border: 1px solid #d5ad4b33;
+    border-radius: 50%;
+}
+
+/* ЗВЕЗДА */
+
+.loader-star {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+
+    color: #ffda70;
+    font-size: 30px;
+
+    text-shadow:
+        0 0 8px #ffdf80,
+        0 0 20px #ffb700,
+        0 0 35px #ff9900;
+
+    will-change: transform;
+}
+
+/* ОБОЛОЧКИ СЕРДЕЧЕК */
+
+.heart-emitter {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+
+    width: 0;
+    height: 0;
+
+    visibility: hidden;
+    will-change: transform;
+}
+
+/* САМИ СЕРДЕЧКИ */
+
+.loader-heart {
+    position: absolute;
+    left: 0;
+    top: 0;
+
+    display: block;
+
+    color: #ff83bd;
+    font-size: 15px;
+    line-height: 1;
+
+    text-shadow:
+        0 0 5px #ff70ad,
+        0 0 9px #ff70ad,
+        0 0 15px #ff70ad;
+
+    opacity: 0;
+    pointer-events: none;
+
+    will-change: transform, opacity;
+}
+
+/* УЧЁТ НАСТРОЙКИ УМЕНЬШЕНИЯ АНИМАЦИЙ */
+
+@media (prefers-reduced-motion: reduce) {
+    .loader-star,
+    .heart-emitter,
+    .loader-heart {
+        animation: none;
+    }
+}
+
+
+/* ========================================
+   ФИНАЛЬНОЕ УВЕДОМЛЕНИЕ
+======================================== */
+
+.secret-complete-reward {
+    position: fixed;
+    left: 50%;
+    bottom: 35px;
+    z-index: 3000;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: max-content;
+    max-width: calc(100vw - 30px);
+
+    padding: 16px 22px;
+
+    background: #211b32;
+    border: 1px solid #d6b65c;
+    border-radius: 15px;
+
+    box-shadow:
+        0 0 20px #e6bd4b33,
+        0 0 40px #e6bd4b22;
+
+    opacity: 0;
+    transform: translate(-50%, 25px);
+
+    transition: opacity 0.4s, transform 0.4s;
+}
+
+.secret-complete-reward.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+.secret-complete-icon {
+    font-size: 25px;
+}
+
+.secret-complete-label {
+    color: #ffe6a1;
+    font-size: 14px;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .secret-complete-reward {
+        bottom: 20px;
+        padding: 13px 15px;
+    }
+
+    .secret-complete-label {
+        font-size: 12px;
+    }
+}
+
+/* ========================================
+   ФИНАЛЬНАЯ ЗАСТАВКА
+======================================== */
+
+.final-screen {
+    display: none;
+    width: 100%;
+    margin: 0 auto;
+    padding-top: 20px;
+    text-align: center;
+}
+
+.final-screen h1 {
+    color: #f5eaff;
+    font-size: clamp(25px, 4vw, 42px);
+    font-weight: 400;
+    text-shadow:
+        0 0 10px #d8baff66,
+        0 0 25px #b58aff44;
+}
+
+.final-thread-container {
+    width: 100%;
+    margin: 35px auto 0;
+}
+
+.final-thread {
+    display: block;
+    width: 100%;
+    height: clamp(160px, 30vw, 300px);
+    overflow: visible;
+}
+
+.final-thread-path {
+    fill: none;
+
+    stroke: #ff304b;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    filter:
+        drop-shadow(0 0 4px #ff304b)
+        drop-shadow(0 0 9px #ff304b)
+        drop-shadow(0 0 17px #e51d43);
+
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+}
+
+@keyframes drawFinalThread {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+.final-state .final-thread-path {
+    animation: drawFinalThread 4.5s ease-in-out forwards;
+}
+
+/* ========================================
+   ПЕРЕКЛЮЧЕНИЕ В ФИНАЛЬНОЕ СОСТОЯНИЕ
+======================================== */
+
+.final-state .constellation-page > .subtitle,
+.final-state .constellation-page > h1,
+.final-state .constellation-page > .description,
+.final-state .constellation-container,
+.final-state .hearts-progress h2,
+.final-state .hearts-container,
+.final-state .hearts-message {
+    display: none;
+}
+
+.final-state .final-screen {
+    display: block;
+}
+
+.final-state .hearts-progress {
+    margin-top: 0;
+}
+
+.final-state .reset-progress-button {
+    margin-top: 25px;
+}
+
+@media (max-width: 600px) {
+
+    .final-state .final-screen {
+        top: 25%;
+        padding-top: 0;
+    }
+
+    .final-thread-container {
+        width: 100%;
+        height: 110px;
+        margin-top: 20px;
+        overflow: visible;
+    }
+
+    .final-thread {
+        width: 140%;
+        height: 110px;
+        margin-left: -20%;
+    }
+
+}
+
+/* ПОЗИЦИОНИРОВАНИЕ ФИНАЛЬНОГО ЭКРАНА */
+
+.final-state .final-screen {
+    position: absolute;
+    top: 38%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: calc(100% - 40px);
+    margin: 0;
+    padding-top: 0;
+}
+
+.final-state .final-thread-container {
+    margin-top: 35px;
 }

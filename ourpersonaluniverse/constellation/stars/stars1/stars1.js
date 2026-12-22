@@ -268,7 +268,5 @@ function checkSorting() {
 // ВОЗВРАТ К СОЗВЕЗДИЮ
 
 backButton.addEventListener("click", function() {
-
-    window.location.href = "/FMY2026/ourpersonaluniverse/constellation/constellation.html";
-    
+    window.location.href = "../../constellation.html";
 });
